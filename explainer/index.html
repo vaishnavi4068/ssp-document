@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSP Factory and Product Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a vertical timeline with three lanes (people, AI agents, code); a sticky detail panel on the right. */
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --ink:#1b211d; --muted:#5d6861; --line:#d6dad3;
+  --accent:#17694d; --accent-soft:#e2efe9;
+  --human:#a5560b; --human-soft:#fbeeda;
+  --agent:#2f4fb0; --agent-soft:#e5eafa;
+  --code:#3d4a44; --code-soft:#e8ebe7;
+  --font-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#131714; --surface:#1c221e; --ink:#e9ede9; --muted:#9aa69e; --line:#333c36;
+    --accent:#5fc49c; --accent-soft:#1d3229;
+    --human:#f0a955; --human-soft:#3a2a14;
+    --agent:#8ea6f5; --agent-soft:#1f2848;
+    --code:#b4beb7; --code-soft:#283029;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#131714; --surface:#1c221e; --ink:#e9ede9; --muted:#9aa69e; --line:#333c36;
+  --accent:#5fc49c; --accent-soft:#1d3229;
+  --human:#f0a955; --human-soft:#3a2a14;
+  --agent:#8ea6f5; --agent-soft:#1f2848;
+  --code:#b4beb7; --code-soft:#283029;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+header h1{font-family:var(--font-display);font-size:30px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.tab{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:8px;font-weight:500}
+.tab small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.intro p{margin:0;max-width:80ch}
+
+.roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.roles .lbl{font-size:12.5px;color:var(--muted);margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--human-soft);border-color:var(--human);color:var(--human);font-weight:600}
+.rolebox{min-height:0;margin:8px 0 16px;border-left:3px solid var(--human);background:var(--human-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.rolebox[hidden]{display:none}
+.rolebox b{font-weight:600}
+.rolebox div+div{margin-top:3px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.lanes{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px 12px;min-width:0}
+.grid{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));column-gap:8px}
+.lanehead{position:sticky;top:0;z-index:2;background:var(--surface);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lanehead .h{font-family:var(--font-display);font-size:14px;letter-spacing:.02em;text-transform:uppercase;padding:0 8px}
+.lanehead .h span{display:block;font-family:var(--font-body);font-size:12px;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+.h.human{color:var(--human)} .h.agent{color:var(--agent)} .h.code{color:var(--code)}
+
+.row{position:relative;padding:4px 0}
+.row .num{grid-column:1;display:flex;justify-content:center;position:relative}
+.row .num i{font-style:normal;font-family:var(--font-mono);font-size:12px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted);position:relative;z-index:1;margin-top:9px}
+.row .num::before{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:1.5px;background:var(--line)}
+.row:first-of-type .num::before{top:20px}
+.row.last .num::before{bottom:calc(100% - 20px)}
+.row.done .num i{border-color:var(--accent);color:var(--accent)}
+.row.sel .num i{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.cell{min-height:46px;border-radius:8px;background:repeating-linear-gradient(180deg,transparent 0 5px,var(--line) 5px 6px);background-size:1.5px 100%;background-repeat:no-repeat;background-position:50% 0;opacity:.55}
+.card{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:8px 10px;background:var(--surface);min-height:46px}
+.card .t{font-weight:600;font-size:14px;line-height:1.25;display:block}
+.card .w{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.card.human{border-left-color:var(--human);background:var(--human-soft)}
+.card.agent{border-left-color:var(--agent);background:var(--agent-soft)}
+.card.code{border-left-color:var(--code);background:var(--code-soft)}
+.card .tag{display:inline-block;font-size:11px;font-family:var(--font-mono);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-top:5px;color:var(--muted)}
+.row.sel .card{box-shadow:0 0 0 2px var(--accent)}
+.row.dim .card{opacity:.32}
+.row.mine .card{box-shadow:0 0 0 2px var(--human)}
+.row.mine.sel .card{box-shadow:0 0 0 2px var(--human),0 0 0 4px var(--accent)}
+
+.panel{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.panel .step{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.panel h2{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:2px 0 8px;text-wrap:balance}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.pill.human{background:var(--human-soft);color:var(--human)}
+.pill.agent{background:var(--agent-soft);color:var(--agent)}
+.pill.code{background:var(--code-soft);color:var(--code)}
+.panel dl{margin:0;display:grid;gap:10px}
+.panel dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.panel dd{margin:1px 0 0}
+.panel dd.guard{border-left:3px solid var(--accent);padding-left:10px}
+.panel code,.rules code,.intro code{font-family:var(--font-mono);font-size:.88em;background:var(--code-soft);padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px}
+.nav button:disabled{opacity:.4;cursor:default}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 16px 16px}
+.tablewrap{overflow-x:auto}
+.rules table{border-collapse:collapse;width:100%;min-width:620px}
+.rules th{text-align:left;font-family:var(--font-display);font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:12px 10px 8px;border-bottom:2px solid var(--line)}
+.rules th:nth-child(3){color:var(--accent)}
+.rules td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.rules td:first-child{font-weight:600;white-space:nowrap}
+.rules td:nth-child(2){color:var(--muted)}
+.rules h3{font-family:var(--font-display);font-size:18px;margin:20px 0 6px}
+.rules ol{margin:0;padding-left:20px;max-width:78ch}
+.rules li{margin-bottom:6px}
+[hidden]{display:none!important}
+
+@media (max-width:880px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .panel{position:static;grid-column:1/-1;margin:6px 0 10px}
+  .lanes{padding:0 8px 8px}
+  .grid{grid-template-columns:28px repeat(3,minmax(0,1fr));column-gap:5px}
+  .card{padding:7px 7px}
+  .card .t{font-size:12.5px} .card .w{font-size:11.5px}
+  .lanehead .h{font-size:12px;padding:0 2px} .lanehead .h span{font-size:11px}
+  header h1{font-size:25px}
+}
+@media (prefers-reduced-motion:no-preference){ .card,.row .num i{transition:box-shadow .15s,opacity .15s,background .15s} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>How the product and the factory work, and where people decide</h1>
+    <p>Three lanes run through both systems. People decide. AI agents draft. Code enforces. Pick a flow, then a role to see where that person acts.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-product" data-view="product">Product<small>One provisioning request</small></button>
+    <button class="tab" role="tab" id="tab-factory" data-view="factory">Factory<small>One code change</small></button>
+    <button class="tab" role="tab" id="tab-rules" data-view="rules">Working rules<small>Agentic coding, not vibe coding</small></button>
+  </div>
+
+  <section id="flow">
+    <div class="intro"><p id="intro"></p></div>
+    <div class="roles" id="roles" aria-label="Filter by role"></div>
+    <div class="rolebox" id="rolebox" hidden></div>
+    <div class="stage">
+      <div class="lanes">
+        <div class="grid lanehead">
+          <div></div>
+          <div class="h human">People<span>decide and approve</span></div>
+          <div class="h agent">AI agents<span>draft and propose</span></div>
+          <div class="h code">Code<span>validates and executes</span></div>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="rules" class="rules" hidden>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Topic</th><th>Vibe coding</th><th>Agentic coding (what the factory does)</th></tr></thead>
+      <tbody>
+        <tr><td>Source of truth</td><td>The chat. Whatever was said last wins.</td><td>A written spec and accepted ADRs in <code>ssp-doc</code>. If it is not written there, the agent marks it an open question and does not invent an answer.</td></tr>
+        <tr><td>Size of a task</td><td>"Build the app."</td><td>One work item: one requirement set, one repo, a named list of files, a stated acceptance test.</td></tr>
+        <tr><td>Order of work</td><td>Code first, then see what happens.</td><td>Contract first: OpenAPI, JSON Schema, DDL and shared types exist before any handler or screen.</td></tr>
+        <tr><td>Scope</td><td>The agent edits whatever it likes.</td><td>Each step has <code>allowed_files</code>. A deterministic check rejects any diff outside them.</td></tr>
+        <tr><td>Definition of done</td><td>"It looks right" or the agent says it works.</td><td><code>make gate</code> passes: lint, tests, policy, security scan, contract diff, workflow replay. A script decides, never a model.</td></tr>
+        <tr><td>Review</td><td>The same model that wrote it checks it, or nobody does.</td><td>A different model reviews against a rubric and cannot merge. People approve by risk tier.</td></tr>
+        <tr><td>Failure</td><td>Keep prompting until it stops erroring.</td><td>At most three fix attempts, then the item is <code>BLOCKED</code> and a person takes over.</td></tr>
+        <tr><td>Blast radius</td><td>The agent runs on your laptop with your credentials.</td><td>Agents run in a sandbox with no cloud access, push only to <code>factory/*</code> branches, and open pull requests.</td></tr>
+        <tr><td>Learning</td><td>Lessons live in someone's head.</td><td>A recurring failure becomes a change to an ADR, a policy, a template or a skill, reviewed like code.</td></tr>
+        <tr><td>Your job</td><td>Typing prompts and pasting errors.</td><td>Writing decisions, designing gates, approving the few things only a person may approve.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Ten rules to follow from day one</h3>
+    <ol>
+      <li><b>Write the decision before the code.</b> Every change traces to an ADR or a requirement ID such as <code>SSP-API-007</code>.</li>
+      <li><b>Give every repo an <code>AGENTS.md</code>.</b> It lists the invariants, the commands to run, and what the agent must never touch.</li>
+      <li><b>Build the gate before the feature.</b> An empty repo with CI and <code>make gate</code> comes first.</li>
+      <li><b>Write the acceptance test first.</b> The agent's task is to make a named test pass, not to "implement X".</li>
+      <li><b>Keep tasks small.</b> If a pull request cannot be reviewed in 15 minutes, split the work item.</li>
+      <li><b>One agent session, one repo, one branch.</b> Cross-repo work is several work items joined by a contract.</li>
+      <li><b>Never let the author approve.</b> Different model for review, a person for anything in use, two people for identity, state, policy and the gates themselves.</li>
+      <li><b>Limit retries and budget.</b> Three fixes, a token cap and a time cap per work item.</li>
+      <li><b>Agents propose, pipelines deploy.</b> No agent holds cloud credentials or merge rights.</li>
+      <li><b>Feed failures back into the rules.</b> If you corrected the agent twice for the same thing, change the skill or the gate.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const FLOWS = {
+  product: {
+    intro: "A developer asks for a cloud resource through the web form or the chat. The request passes four states: REQUESTED, APPROVED, EXPECTED, OBSERVED. A model may help write the request. It never approves it and never touches the cloud.",
+    roles: [
+      {id:"requester", name:"Requester", does:"Asks for a resource for an application they are entitled to, confirms the preview, tracks status.", cannot:"Approve their own request, change guardrails, see other applications."},
+      {id:"owner", name:"Resource owner", does:"Approves or denies requests for their application, and confirms any plan that destroys or replaces something.", cannot:"Approve a request they submitted themselves."},
+      {id:"reviewer", name:"Specialist reviewer", does:"Approves the phase assigned to their speciality, for example the database review for a production Spanner instance.", cannot:"Act on anything outside their queue."},
+      {id:"operator", name:"Platform operator", does:"Runs the control room: pause, freeze, retry, triage drift, publish catalog versions, co-approve destructive changes.", cannot:"Submit production requests for tenants. The kill switch needs two operators."},
+      {id:"security", name:"Security reviewer", does:"Owns the policy bundles that run at three stages and approves any exception.", cannot:"Operate workflows."},
+      {id:"auditor", name:"Auditor", does:"Reads every request, approval, policy decision and operation.", cannot:"Change anything."}
+    ],
+    steps: [
+      {t:"Ask", lane:"human", who:"Requester", roles:["requester"],
+       what:"Picks a service and a destination in the web form, or types the need into the chat: \"a bucket for claims exports in pay-prod\".",
+       guard:"Only destinations for applications the person is entitled to are offered. The API checks entitlement again on every call.",
+       out:"A destination and a service kind."},
+      {t:"Draft the request", lane:"agent", who:"Chat agent (ADK), or the form itself", roles:[],
+       what:"In chat, the provisioning agent reads the catalog, derives what it can from the destination, and asks only for what is missing. In the form, the schema-driven renderer does the same job without a model.",
+       guard:"The agent's only output is a typed intent envelope. It is validated against the service's JSON Schema. The agent's tools are public API calls made with the user's own token.",
+       out:"A draft request document."},
+      {t:"Preflight", lane:"code", who:"ssp-api and OPA", roles:["security"],
+       what:"Validates the draft, runs request-stage policy, and computes a preview of what would be approved: the name, the injected guardrails, who must approve, the equivalent Terraform.",
+       guard:"Pure and deterministic. Nothing is written. The result carries a <code>preview_hash</code> that later steps must match.",
+       out:"A receipt the person can read, built from API data and never from model text."},
+      {t:"Confirm and submit", lane:"human", who:"Requester", roles:["requester"],
+       what:"Reads the receipt and clicks Submit. In chat, the click produces a single-use confirmation token tied to this person, this session and this preview.",
+       guard:"A model cannot create the token, and the API rejects a submit without one. Any edit after preflight invalidates the hash.",
+       out:"An explicit human decision to proceed."},
+      {t:"REQUESTED", lane:"code", who:"ssp-api", roles:["auditor"],
+       what:"Writes the submission and the request to PostgreSQL in one transaction, then starts <code>RequestWorkflow</code> in Temporal.",
+       guard:"No secrets may be stored: enforced by schema, by a database constraint and by a scan. An idempotency key makes a retry safe.",
+       out:"State 1 of 4. A durable workflow now owns the request."},
+      {t:"Compute approval", lane:"code", who:"Control worker and OPA", roles:["security"],
+       what:"Injects the mandatory guardrails (encryption key, retention, labels, location, access prevention), records each one in a trace, and runs approved-stage policy.",
+       guard:"The approved spec is produced by code and written once. A human approval is an extra gate and never replaces this step.",
+       out:"An approval record, pending or auto-approved."},
+      {t:"Approve or deny", lane:"human", who:"Resource owner, then specialist reviewer if the gate needs one", roles:["owner","reviewer","operator"],
+       what:"Each named approver sees the approved spec and the guardrail trace and decides. Reminders, escalation to a manager and expiry run on Temporal timers.",
+       guard:"The requester can never be the approver. A delete is never auto-approved, in any environment.",
+       out:"State 2 of 4: APPROVED, or the request ends as denied or expired."},
+      {t:"EXPECTED and plan", lane:"code", who:"Reconciler workflow and a Terraform Job", roles:["operator"],
+       what:"One workflow per project or account renders the full desired state, runs <code>terraform plan</code> in an isolated Kubernetes Job, and gates the plan with policy.",
+       guard:"The plan may only touch what was approved. An unexpected destroy or a policy deny blocks the revision. One state unit has one writer.",
+       out:"State 3 of 4, plus a saved plan file."},
+      {t:"Confirm a destructive plan", lane:"human", who:"Resource owner or operator", roles:["owner","operator"], tag:"only if destroy or replace",
+       what:"If the plan would destroy or replace anything, a person reviews the plan summary and confirms or rejects it.",
+       guard:"Skipped for plain creates and updates. Never skipped for a destroy or a replace.",
+       out:"Permission to apply this exact plan."},
+      {t:"Apply", lane:"code", who:"Terraform Job", roles:[],
+       what:"A second Job applies the saved plan file using a short-lived credential for the one executor identity of that project or account.",
+       guard:"What was gated is what is applied. The Job has no network path to the database or Temporal. Disabling the platform identity stops all applies at once.",
+       out:"The resource exists in GCP or AWS."},
+      {t:"OBSERVED and post-build", lane:"code", who:"Workers", roles:["auditor"],
+       what:"Captures real state, stores a small non-secret projection, then runs post-build tasks such as CMDB registration and notifying the owner.",
+       guard:"Terraform state stays in the bucket and is never served by the API.",
+       out:"State 4 of 4. The requester sees the resource and its endpoints."},
+      {t:"Watch for drift", lane:"code", who:"Drift scan workflow", roles:[],
+       what:"On a schedule and after each apply, a refresh-only plan compares what is expected with what is observed.",
+       guard:"Alert only. Nothing is reverted automatically.",
+       out:"Drift findings with a severity."},
+      {t:"Triage drift", lane:"human", who:"Platform operator and resource owner", roles:["operator","owner"],
+       what:"Decides for each finding: update the spec through a new request, accept the risk, or record that the resource is gone.",
+       guard:"Bringing the cloud back in line always goes through a new request and the same four states.",
+       out:"A resolved finding with a named person and a comment."}
+    ]
+  },
+  factory: {
+    intro: "The factory builds and changes the product. A person writes a decision. ADK agents turn it into code, one station at a time, inside a sandbox. A Temporal workflow moves the work, a script decides what passes, and people keep a few approvals that are never delegated.",
+    roles: [
+      {id:"architect", name:"Architect", does:"Writes and accepts ADRs, creates work items, approves change plans.", cannot:"Merge anything that has not passed the gate."},
+      {id:"foperator", name:"Factory operator", does:"Watches the line, unblocks or kills work items, tunes budgets, approves pull-request hand-off.", cannot:"Change a gate definition alone."},
+      {id:"platform", name:"Platform reviewer", does:"Reviews and approves pull requests for anything already in use (tier T2 and up).", cannot:"Approve their own change."},
+      {id:"fsecurity", name:"Security reviewer", does:"Second approver for identity, state, network, policy relaxations and changes to the gates (tier T3).", cannot:"Be skipped for a T3 change."}
+    ],
+    steps: [
+      {t:"Decide", lane:"human", who:"Architect", roles:["architect"],
+       what:"Writes or amends an ADR and creates a work item that links the ADRs and requirement IDs it must satisfy.",
+       guard:"Agents may not invent a decision. Anything unresolved is recorded as an open question.",
+       out:"A work item with a risk tier (T0 to T3) and a budget."},
+      {t:"Spec", lane:"agent", who:"Spec agent", roles:[],
+       what:"Reads the ADRs and the code and writes an impact analysis: requirements, affected repos and paths, risks, open questions.",
+       guard:"Read-only tools. Output must match the <code>SpecificationContract</code> schema.",
+       out:"A specification contract."},
+      {t:"Accept the ADR", lane:"human", who:"Architect", roles:["architect"],
+       what:"Confirms the decision and the impact analysis are right before any code is planned.",
+       guard:"A permanent human gate. It applies at every tier.",
+       out:"An accepted ADR."},
+      {t:"Plan", lane:"agent", who:"Planner agent", roles:[],
+       what:"Breaks the work into ordered steps and parallel groups, and assigns each step an explicit list of files it may change.",
+       guard:"The workflow rejects the plan if two parallel steps share a file.",
+       out:"An execution plan with <code>allowed_files</code> per step."},
+      {t:"Approve the change plan", lane:"human", who:"Architect or platform reviewer", roles:["architect","platform"], tag:"T2 and T3",
+       what:"Reads the plan and its blast radius and approves or sends it back.",
+       guard:"Skipped for T0 (docs, tests) and T1 (a new catalog item nobody uses yet).",
+       out:"An approved plan."},
+      {t:"Code", lane:"agent", who:"Coder agents, several in parallel", roles:[],
+       what:"Each coder works on one step in its own sandboxed Job, on a <code>factory/*</code> branch, loading the skills that apply to that repo.",
+       guard:"gVisor sandbox, no cloud credentials, a GitHub token scoped to one repo. It cannot push to a protected branch.",
+       out:"Commits on a factory branch."},
+      {t:"Check the diff scope", lane:"code", who:"Workflow activity", roles:[],
+       what:"Compares the Git diff of each step with that step's allowed files.",
+       guard:"Any file outside the list rejects the step. No model is involved.",
+       out:"Pass or reject, per step."},
+      {t:"Test", lane:"agent", who:"Test agent", roles:[],
+       what:"Writes and runs tests for the acceptance criteria, including replay tests for Temporal workflows.",
+       guard:"May edit test paths only.",
+       out:"A test report."},
+      {t:"Gate", lane:"code", who:"<code>make gate</code>", roles:["fsecurity"],
+       what:"Runs the deterministic checks: schema, policy tests, Terraform validate and test, security scans, language tests, contract diff, workflow replay, UI tests, blast-radius report.",
+       guard:"The same script runs in the repo's CI, so the factory cannot pass something CI would fail.",
+       out:"A gate report: pass or fail, per stage."},
+      {t:"Fix", lane:"agent", who:"Fixer agent", roles:[], tag:"up to 3 attempts",
+       what:"On a failed gate or test, reads the report and repairs the code inside the same allowed files, then the line returns to Test.",
+       guard:"Three attempts at most. After that the item is BLOCKED.",
+       out:"A new attempt, or a blocked item."},
+      {t:"Unblock or stop", lane:"human", who:"Factory operator", roles:["foperator"], tag:"only if blocked or over budget",
+       what:"Looks at the blocked item, then narrows the task, corrects the spec, raises the budget, or kills it.",
+       guard:"A kill switch, global and per work item, is checked before every station.",
+       out:"A decision recorded on the work item."},
+      {t:"Review", lane:"agent", who:"Reviewer agent, a different model family", roles:[],
+       what:"Scores the diff against a rubric: correctness, security, traceability, tests, maintainability.",
+       guard:"The reviewer's model must differ from the coder's, and its contract fixes <code>can_merge</code> to false.",
+       out:"A review rubric."},
+      {t:"Docs and lessons", lane:"agent", who:"Docs agent", roles:[],
+       what:"Updates documentation and the traceability matrix, and proposes lessons where a failure revealed a gap in an ADR, a policy, a template or a skill.",
+       guard:"Lessons are proposals. They are reviewed like any other change.",
+       out:"Docs commits and proposed lessons."},
+      {t:"Approve the pull request", lane:"human", who:"Platform reviewer; plus security for T3", roles:["platform","fsecurity","foperator"],
+       what:"T0 and T1 merge automatically on a green gate. T2 needs one platform reviewer. T3 needs two people including security, and agents only draft.",
+       guard:"An agent can never approve a pull request. A change touching two tiers takes the higher one.",
+       out:"An approved pull request on the target repo."},
+      {t:"CI, merge, deploy", lane:"code", who:"Repo CI and the delivery pipeline", roles:[],
+       what:"CI reruns the gate, the change merges, and the pipeline builds a signed image and rolls it out to GKE.",
+       guard:"Agents hold no deploy rights. Images are pinned by digest and admitted only if signed.",
+       out:"The product changes. The next provisioning request runs on the new version."}
+    ]
+  }
+};
+const LANE_LABEL = {human:"A person decides", agent:"An AI agent drafts", code:"Code enforces"};
+const state = {view:"product", step:{product:0, factory:0}, role:{product:null, factory:null}};
+const $ = id => document.getElementById(id);
+const narrow = window.matchMedia("(max-width: 880px)");
+
+function render(){
+  const v = state.view, isFlow = v !== "rules";
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.view === v));
+  $("flow").hidden = !isFlow; $("rules").hidden = isFlow;
+  if(!isFlow) return;
+  const f = FLOWS[v], sel = state.step[v], role = state.role[v];
+  $("intro").textContent = f.intro;
+
+  const roles = $("roles"); roles.innerHTML = '<span class="lbl">Show me the steps for</span>';
+  const all = chip("Everyone", role === null, () => { state.role[v] = null; render(); }); roles.appendChild(all);
+  f.roles.forEach(r => roles.appendChild(chip(r.name, role === r.id, () => { state.role[v] = role === r.id ? null : r.id; render(); })));
+  const rb = $("rolebox");
+  if(role){ const r = f.roles.find(x => x.id === role);
+    const n = f.steps.filter(s => s.roles.includes(role)).length;
+    rb.hidden = false;
+    rb.innerHTML = `<div><b>${r.name}</b> acts in ${n} of ${f.steps.length} steps (outlined).</div><div><b>Does:</b> ${r.does}</div><div><b>Cannot:</b> ${r.cannot}</div>`;
+  } else rb.hidden = true;
+
+  const rows = $("rows"); rows.innerHTML = "";
+  const panel = $("panel");
+  f.steps.forEach((s, i) => {
+    const row = document.createElement("div");
+    row.className = "grid row" + (i === sel ? " sel" : "") + (i < sel ? " done" : "") + (i === f.steps.length - 1 ? " last" : "")
+      + (role ? (s.roles.includes(role) ? " mine" : " dim") : "");
+    row.innerHTML = `<div class="num"><i>${i + 1}</i></div>`;
+    ["human","agent","code"].forEach(l => {
+      if(l === s.lane){
+        const b = document.createElement("button");
+        b.className = "card " + l; b.type = "button";
+        b.setAttribute("aria-pressed", i === sel);
+        b.innerHTML = `<span class="t">${s.t}</span><span class="w">${s.who.replace(/<[^>]+>/g,"")}</span>` + (s.tag ? `<span class="tag">${s.tag}</span>` : "");
+        b.addEventListener("click", () => { state.step[v] = i; render(); });
+        row.appendChild(b);
+      } else { const c = document.createElement("div"); c.className = "cell"; row.appendChild(c); }
+    });
+    rows.appendChild(row);
+    if(narrow.matches && i === sel) rows.appendChild(panel);
+  });
+  if(!narrow.matches) document.querySelector(".stage").appendChild(panel);
+
+  const s = f.steps[sel];
+  const people = s.roles.map(id => f.roles.find(r => r.id === id).name);
+  panel.innerHTML = `
+    <div class="step">Step ${sel + 1} of ${f.steps.length}</div>
+    <h2>${s.t}</h2>
+    <span class="pill ${s.lane}">${LANE_LABEL[s.lane]}</span>
+    <dl>
+      <div><dt>Who acts</dt><dd>${s.who}${s.tag ? ` <span style="color:var(--muted)">(${s.tag})</span>` : ""}</dd></div>
+      <div><dt>What happens</dt><dd>${s.what}</dd></div>
+      <div><dt>What keeps it safe</dt><dd class="guard">${s.guard}</dd></div>
+      <div><dt>Result</dt><dd>${s.out}</dd></div>
+      ${people.length ? `<div><dt>People involved</dt><dd>${people.join(", ")}</dd></div>` : ""}
+    </dl>
+    <div class="nav"><button type="button" id="prev" ${sel === 0 ? "disabled" : ""}>Previous</button><button type="button" id="next" ${sel === f.steps.length - 1 ? "disabled" : ""}>Next step</button></div>
+    <div class="hint">Left and right arrow keys also move between steps.</div>`;
+  $("prev").addEventListener("click", () => move(-1));
+  $("next").addEventListener("click", () => move(1));
+}
+function chip(label, on, fn){ const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", on); b.addEventListener("click", fn); return b; }
+function move(d){ const v = state.view; if(v === "rules") return; const n = FLOWS[v].steps.length; state.step[v] = Math.max(0, Math.min(n - 1, state.step[v] + d)); render();
+  const el = document.querySelector(".row.sel"); if(el) el.scrollIntoView({block:"nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
+function setView(v, push){ if(!["product","factory","rules"].includes(v)) v = "product"; state.view = v; if(push) { try { location.hash = v; } catch(e){} } render(); }
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setView(b.dataset.view, true)));
+document.addEventListener("keydown", e => { if(e.target.closest("input,textarea")) return; if(e.key === "ArrowRight") move(1); if(e.key === "ArrowLeft") move(-1); });
+window.addEventListener("hashchange", () => setView(location.hash.slice(1), false));
+narrow.addEventListener("change", render);
+setView(location.hash.slice(1) || "product", false);
+</script>
+</body>
+</html>

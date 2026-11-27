@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1330" width="1640" height="1330">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4652"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#3d4652"/></marker></defs>
+<rect width="1640" height="1330" fill="#ffffff"/>
+<text x="30" y="36" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1a1d23" text-anchor="start">SSP platform and AI software factory: system architecture</text>
+<text x="30" y="56" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6470" text-anchor="start">All workloads run on one GKE cluster. Solid arrows are calls; dashed arrows are run-time loading or pull requests.</text>
+<rect x="30" y="72" width="1580" height="70" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="93" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">PEOPLE (PERSONAS)</text>
+<rect x="228" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="308.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Requester</text>
+<rect x="400" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="480.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Resource owner</text>
+<rect x="572" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="652.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Specialist reviewer</text>
+<rect x="744" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="824.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Platform operator</text>
+<rect x="916" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="996.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Security reviewer</text>
+<rect x="1088" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1168.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Auditor</text>
+<rect x="1260" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1340.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Architect</text>
+<rect x="1432" y="92" width="160" height="36" rx="18" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1512.0" y="115" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">Factory operator</text>
+<path d="M820,142 L820,166" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="166" width="1580" height="50" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="187" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">EDGE</text>
+<text x="1596" y="187" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">GKE Gateway API · internal HTTPS load balancer · OIDC sign-in</text>
+<text x="820" y="197" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#1a1d23" text-anchor="middle">ssp-gateway: one HTTPRoute per micro-frontend, /bff/* to the BFF</text>
+<path d="M560,216 L560,240" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="240" width="1210" height="150" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="261" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">EXPERIENCE LAYER: MICRO-FRONTENDS</text>
+<text x="1226" y="261" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespace ssp-ui</text>
+<rect x="50" y="274" width="150" height="100" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="125.0" y="301.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-shell</text>
+<text x="125.0" y="317.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">host app</text>
+<text x="125.0" y="331.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">navigation, search</text>
+<text x="125.0" y="345.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">loads remotes by</text>
+<text x="125.0" y="359.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">persona manifest</text>
+<rect x="222" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="282.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-catalog</text>
+<text x="282" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">home, services</text>
+<rect x="350" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="410.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-provision</text>
+<text x="410" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">schema-driven</text>
+<text x="410" y="351" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">web form</text>
+<rect x="478" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="538.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-requests</text>
+<text x="538" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">timeline,</text>
+<text x="538" y="351" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">approvals</text>
+<rect x="606" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="666.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-resources</text>
+<text x="666" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">inventory, drift</text>
+<rect x="734" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="794.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-chat</text>
+<text x="794" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">AI chat panel</text>
+<text x="794" y="351" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">cards</text>
+<rect x="862" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="922.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-control-room</text>
+<text x="922" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">operators</text>
+<rect x="990" y="274" width="120" height="48" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1050.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1a1d23" text-anchor="middle">mfe-factory-console</text>
+<text x="1050" y="338" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">factory line</text>
+<path d="M200,298 L222,298" stroke="#3d4652" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="1122" y="274" width="104" height="100" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1174.0" y="301.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">ssp-ui-bff</text>
+<text x="1174.0" y="317.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">Go</text>
+<text x="1174.0" y="331.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">session cookie</text>
+<text x="1174.0" y="345.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">token attach</text>
+<text x="1174.0" y="359.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">SSE pass-through</text>
+<rect x="1260" y="240" width="350" height="150" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="1274" y="261" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">OTHER CHANNELS</text>
+<rect x="1280" y="274" width="150" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1355.0" y="308.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">ssp-mcp</text>
+<text x="1355.0" y="324.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">MCP server for</text>
+<text x="1355.0" y="338.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">IDE assistants</text>
+<text x="1355.0" y="352.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">same tool registry</text>
+<rect x="1445" y="274" width="150" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1520.0" y="315.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">SDK / CI</text>
+<text x="1520.0" y="331.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">generated clients</text>
+<text x="1520.0" y="345.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">Go, TypeScript</text>
+<path d="M1174,390 L1174,424" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="1040" y="411" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="end">REST + SSE /api/v1 (user token)</text>
+<polyline points="1355,374 1355,407 1196,407 1196,424" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<polyline points="1520,374 1520,413 1218,413 1218,424" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="424" width="470" height="200" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="445" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">AI LAYER: CHAT</text>
+<text x="486" y="445" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespace ssp-agents</text>
+<rect x="50" y="458" width="430" height="56" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="265.0" y="484.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">ssp-chat-agent (Vertex AI ADK)</text>
+<text x="265.0" y="500.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">concierge router → specialist agents, chosen by persona</text>
+<rect x="50" y="526" width="82" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="91" y="545" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">knowledge</text>
+<rect x="137" y="526" width="82" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="178" y="545" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">provisioning</text>
+<rect x="224" y="526" width="82" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="265" y="545" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">status</text>
+<rect x="311" y="526" width="82" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="352" y="545" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">approvals</text>
+<rect x="398" y="526" width="82" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="439" y="545" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">operator</text>
+<text x="265" y="580" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">Output = intent envelope + tool calls. Tools are public API endpoints.</text>
+<text x="265" y="596" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">Mutations need an API-issued single-use confirmation token.</text>
+<rect x="520" y="424" width="720" height="200" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="534" y="445" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">CONTROL PLANE</text>
+<text x="1226" y="445" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespace ssp-cp</text>
+<rect x="900" y="458" width="320" height="86" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1060.0" y="485.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1a1d23" text-anchor="middle">ssp-api (Go)</text>
+<text x="1060.0" y="501.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">the one front door: REST /api/v1, SSE events</text>
+<text x="1060.0" y="515.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">authn, personas, entitlements, idempotency</text>
+<text x="1060.0" y="529.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">writes REQUESTED directly; starts workflows</text>
+<rect x="540" y="458" width="170" height="86" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="625.0" y="485.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">OPA policy</text>
+<text x="625.0" y="501.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">stages: requested,</text>
+<text x="625.0" y="515.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">approved, plan</text>
+<text x="625.0" y="529.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">versioned bundles</text>
+<rect x="725" y="458" width="160" height="86" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="805.0" y="485.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">catalog loader</text>
+<text x="805.0" y="501.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">bundle = schema,</text>
+<text x="805.0" y="515.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">ui, guardrails,</text>
+<text x="805.0" y="529.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">policy, module</text>
+<rect x="540" y="560" width="345" height="50" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="712.5" y="583.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">assistant relay</text>
+<text x="712.5" y="599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">chat sessions, confirmation tokens, transcript audit</text>
+<rect x="900" y="560" width="320" height="50" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1060.0" y="583.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">ssp-control-worker (Go)</text>
+<text x="1060.0" y="599.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">RequestWorkflow · ApprovalGateWorkflow</text>
+<path d="M900,490 L885,490" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M725,500 L710,500" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M540,585 L502,585" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)" marker-start="url(#as)"/>
+<text x="500" y="438" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#1a1d23" text-anchor="middle"></text>
+<text x="690" y="556" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#1a1d23" text-anchor="middle"></text>
+<text x="610" y="548" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#1a1d23" text-anchor="middle"></text>
+<rect x="1260" y="424" width="350" height="200" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="1274" y="445" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">FACTORY CONTROL</text>
+<text x="1596" y="445" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespace ssp-factory</text>
+<rect x="1280" y="458" width="150" height="66" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1355.0" y="482.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">factory-api (Go)</text>
+<text x="1355.0" y="498.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">work items, approvals</text>
+<text x="1355.0" y="512.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">budgets, kill switch</text>
+<rect x="1445" y="458" width="150" height="66" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1520.0" y="482.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">factory-worker</text>
+<text x="1520.0" y="498.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">WorkItemWorkflow</text>
+<text x="1520.0" y="512.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">deterministic</text>
+<rect x="1280" y="540" width="315" height="70" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1437.5" y="566.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">Deterministic gate</text>
+<text x="1437.5" y="582.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">schema · policy · terraform · security · tests</text>
+<text x="1437.5" y="596.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">replay · contracts · UI · blast radius</text>
+<polyline points="1174,374 1174,400 1250,400 1250,490 1280,490" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M1060,610 L1060,650" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="1068" y="636" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="start">start / signal / query</text>
+<path d="M1060,544 L1060,560" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M1520,524 L1520,540" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M1420,624 L1420,650" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="650" width="1580" height="76" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="671" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">ORCHESTRATION: TEMPORAL (SELF-HOSTED)</text>
+<text x="1596" y="671" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespace ssp-temporal</text>
+<text x="820" y="690" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1a1d23" text-anchor="middle">Temporal namespaces: platform (product)  ·  factory</text>
+<text x="820" y="710" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="400" fill="#5b6470" text-anchor="middle">Task queues: ssp-control · ssp-agent-actions · ssp-exec-gcp · ssp-exec-aws · ssp-postbuild · factory-orchestrator</text>
+<path d="M400,726 L400,750" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M1420,726 L1420,750" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="750" width="1210" height="170" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="771" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">EXECUTION</text>
+<text x="1226" y="771" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">namespaces ssp-workers, ssp-runs</text>
+<rect x="50" y="784" width="165" height="56" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="132.5" y="810.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">postbuild-worker</text>
+<text x="132.5" y="826.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">CMDB, notify, backup</text>
+<rect x="227" y="784" width="165" height="56" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="309.5" y="810.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">drift scan</text>
+<text x="309.5" y="826.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">refresh-only plan, alert</text>
+<rect x="404" y="784" width="250" height="56" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="529.0" y="810.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1a1d23" text-anchor="middle">tf-worker-gcp / tf-worker-aws (Go)</text>
+<text x="529.0" y="826.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">reconciler · RunTerraform · PlanGate</text>
+<rect x="670" y="778" width="555" height="130" rx="10" fill="#fffdf5" stroke="#b7791f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="684" y="797" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#8a5a10" text-anchor="start">ssp-runs: isolated node pool, no path to database or Temporal</text>
+<rect x="690" y="808" width="250" height="86" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="815.0" y="835.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a1d23" text-anchor="middle">Terraform Job per operation</text>
+<text x="815.0" y="851.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">name = tf-&lt;phase>-&lt;20 hex of operation id></text>
+<text x="815.0" y="865.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">terraform plan → conftest → saved plan</text>
+<text x="815.0" y="879.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">apply uses the gated plan file</text>
+<rect x="955" y="808" width="255" height="86" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1082.5" y="835.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1a1d23" text-anchor="middle">Identity chain</text>
+<text x="1082.5" y="851.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">Workload Identity → platform identity</text>
+<text x="1082.5" y="865.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">(kill switch) → executor identity</text>
+<text x="1082.5" y="879.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">one per project / account</text>
+<path d="M654,812 L670,812" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="352" y="868" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">One reconciler workflow per state unit.</text>
+<text x="352" y="884" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">One Terraform state per project or account.</text>
+<rect x="1260" y="750" width="350" height="170" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="1274" y="771" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">FACTORY SANDBOX</text>
+<text x="1596" y="771" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#5b6470" text-anchor="end">ssp-factory-sandbox · gVisor</text>
+<rect x="1276" y="784" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1314" y="803" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">spec</text>
+<rect x="1358" y="784" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1396" y="803" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">plan</text>
+<rect x="1440" y="784" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1478" y="803" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">code ×N</text>
+<rect x="1522" y="784" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1560" y="803" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">test</text>
+<rect x="1276" y="824" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1314" y="843" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">fix</text>
+<rect x="1358" y="824" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1396" y="843" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">review</text>
+<rect x="1440" y="824" width="76" height="30" rx="6" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1478" y="843" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#1a1d23" text-anchor="middle">docs</text>
+<text x="1435" y="878" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">ADK station agents, one Job per station.</text>
+<text x="1435" y="894" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5b6470" text-anchor="middle">Typed contracts in and out. Scope-checked diffs.</text>
+<rect x="30" y="946" width="640" height="150" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="967" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">DATA</text>
+<rect x="50" y="980" width="195" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="147.5" y="1014.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">AlloyDB PostgreSQL</text>
+<text x="147.5" y="1030.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">schemas idp · chat · factory</text>
+<text x="147.5" y="1044.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">REQUESTED + APPROVED</text>
+<text x="147.5" y="1058.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">no secrets, audited</text>
+<rect x="258" y="980" width="195" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="355.5" y="1014.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">State buckets per LOB</text>
+<text x="355.5" y="1030.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">GCS and S3</text>
+<text x="355.5" y="1044.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">EXPECTED revisions</text>
+<text x="355.5" y="1058.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">OBSERVED state, run artifacts</text>
+<rect x="466" y="980" width="190" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="561.0" y="1021.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">Catalog bucket</text>
+<text x="561.0" y="1037.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">versioned service bundles</text>
+<text x="561.0" y="1051.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">published by module repos</text>
+<rect x="690" y="946" width="300" height="150" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="704" y="967" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">VERTEX AI</text>
+<rect x="708" y="980" width="264" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="840.0" y="1014.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">Models and grounding</text>
+<text x="840.0" y="1030.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">Gemini and Claude via Model Garden</text>
+<text x="840.0" y="1044.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">RAG Engine corpus for citations</text>
+<text x="840.0" y="1058.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">Workload Identity, no API keys</text>
+<rect x="1010" y="946" width="600" height="150" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="1024" y="967" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">ENTERPRISE SYSTEMS</text>
+<rect x="1028" y="980" width="180" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1118.0" y="1028.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">Identity provider</text>
+<text x="1118.0" y="1044.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">OIDC, group claims</text>
+<rect x="1220" y="980" width="180" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1310.0" y="1021.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">ServiceNow / CMDB</text>
+<text x="1310.0" y="1037.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">records, CIs</text>
+<text x="1310.0" y="1051.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">(twins in tests)</text>
+<rect x="1412" y="980" width="184" height="100" rx="8" fill="#ffffff" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1504.0" y="1014.0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1d23" text-anchor="middle">GitHub</text>
+<text x="1504.0" y="1030.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">product, module and</text>
+<text x="1504.0" y="1044.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">spec repositories</text>
+<text x="1504.0" y="1058.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">pull requests only</text>
+<path d="M150,920 L150,946" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="158" y="938" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="start">control plane and workers → database</text>
+<polyline points="760,908 760,934 600,934 600,946" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="608" y="941" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#1a1d23" text-anchor="middle"></text>
+<polyline points="1504,920 1504,946" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="1512" y="938" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="start">pull requests</text>
+<polyline points="1300,920 1300,938 900,938 900,946" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="1100" y="934" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#1a1d23" text-anchor="middle"></text>
+<polyline points="520,612 510,612 510,642 14,642 14,1030 50,1030" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<polyline points="40,624 40,633 22,633 22,1118 840,1118 840,1096" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="30" y="1134" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="start">chat agent → models</text>
+<rect x="30" y="1160" width="1580" height="140" rx="12" fill="#f7f8fa" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="44" y="1181" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b7a5a" text-anchor="start">TARGET CLOUDS</text>
+<rect x="60" y="1194" width="740" height="90" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="430.0" y="1230.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1a1d23" text-anchor="middle">GCP projects</text>
+<text x="430.0" y="1246.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">executor service account per project · state in the LOB's GCS bucket</text>
+<text x="430.0" y="1260.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">first kinds: gcs_bucket, spanner_instance, spanner_database</text>
+<rect x="840" y="1194" width="740" height="90" rx="8" fill="#eef6f2" stroke="#1b7a5a" stroke-width="1.2"/>
+<text x="1210.0" y="1230.0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1a1d23" text-anchor="middle">AWS accounts</text>
+<text x="1210.0" y="1246.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">executor role per account via web-identity federation · state in the LOB's S3 bucket</text>
+<text x="1210.0" y="1260.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5b6470" text-anchor="middle">first kind: aws_s3_bucket</text>
+<polyline points="1082,894 1082,932 1000,932 1000,1146 430,1146 430,1194" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<polyline points="1000,1146 1210,1146 1210,1194" stroke="#3d4652" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="1008" y="1140" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#3d4652" text-anchor="start">Terraform apply with short-lived credentials</text>
+</svg>
